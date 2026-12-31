@@ -21,9 +21,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
@@ -36,13 +36,14 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
           SITE_PUBLIC: ${{ vars.SITE_PUBLIC || 'false' }}
 
+      # Eigener kleiner Push statt fertiger Action: Dieses Repo benutzt SHA-256, das können viele Actions noch nicht.
+      # Der Branch enthält immer nur den neuesten Stand, ohne Verlauf.
       - name: In Branch «dist» veröffentlichen
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: dist
-          publish_dir: ./dist
-          force_orphan: true
-          user_name: github-actions[bot]
-          user_email: 41898282+github-actions[bot]@users.noreply.github.com
-          commit_message: Website gebaut aus
+        run: |
+          export GIT_INDEX_FILE="$RUNNER_TEMP/dist-index"
+          git --work-tree=dist add --all --force .
+          export GIT_AUTHOR_NAME="github-actions[bot]" GIT_COMMITTER_NAME="github-actions[bot]"
+          export GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          stand=$(git commit-tree "$(git write-tree)" -m "Website gebaut aus ${GITHUB_SHA::12}")
+          git push --force origin "$stand:refs/heads/dist"
