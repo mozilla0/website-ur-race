@@ -1,0 +1,12 @@
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+  # Bilder, Schriften und Skripte eine Woche im Browser behalten
+  <FilesMatch "\.(woff2|webp|css|js|jpg|mp4)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
