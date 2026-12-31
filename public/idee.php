@@ -64,12 +64,20 @@ foreach ([dirname(__DIR__), dirname(__DIR__, 2)] as $ordner) {
     $datei = $ordner . '/ideen-config.php';
     if (@is_file($datei)) { $config = include $datei; break; }
 }
-$an = is_array($config) ? ($config['an'] ?? '') : '';
+// Domains mit Umlaut (kehrenkönig.ch) in die technische Schreibweise bringen, sonst gilt die Adresse als ungültig
+function adresse(string $a): string
+{
+    [$name, $domain] = explode('@', trim($a), 2) + ['', ''];
+    if (preg_match('/[^\x00-\x7f]/', $domain) && function_exists('idn_to_ascii')) $domain = idn_to_ascii($domain) ?: $domain;
+    return "$name@$domain";
+}
+$an = adresse(is_array($config) ? ($config['an'] ?? '') : '');
 if (!filter_var($an, FILTER_VALIDATE_EMAIL)) {
     error_log('Kehrenkönig: ideen-config.php fehlt oder enthält keine gültige Adresse.');
     antwort(503, 'Der Ideen-Briefkasten ist noch nicht eingerichtet. Versuch es später nochmals.');
 }
 $von = $config['von'] ?? 'website@' . preg_replace('/^www\./', '', $hier);
+$von = adresse($von);
 if (!filter_var($von, FILTER_VALIDATE_EMAIL)) $von = $an;
 
 // Höchstzahl pro Stunde für alle zusammen. Gezählt wird nur die Anzahl.

@@ -1,7 +1,7 @@
 # Baut die Website bei jedem Push auf main und legt das Ergebnis in den Branch «dist».
 # Von dort holt METANET (Plesk, Git) die fertigen Dateien.
 # Einstellen unter Settings → Secrets and variables → Actions → Variables:
-#   SITE_URL    Adresse der Website, z. B. https://www.beispiel.ch
+#   SITE_URL    nur nötig, wenn die Website nicht unter https://kehrenkönig.ch läuft
 #   SITE_PUBLIC true, sobald Suchmaschinen die Seite aufnehmen dürfen
 name: Website bauen
 

@@ -7,12 +7,13 @@ export const site = {
   code: "https://github.com/mozilla0/game-ur-race",
   // Erst mit SITE_PUBLIC=true nehmen Suchmaschinen die Seite auf.
   public: process.env.SITE_PUBLIC === "true",
-  // Impressum: vor dem Veröffentlichen ausfüllen. Eckige Klammern gelten als «fehlt noch».
+  // Impressum. Eckige Klammern gelten als «fehlt noch».
   betreiber: {
-    name: "[Name]",
-    strasse: "[Strasse Nr.]",
-    ort: "[PLZ Ort]",
-    email: "[E-Mail]",
+    name: "Matthias Hummler",
+    ort: "6473 Silenen",
+    email: "matthias@kehrenkönig.ch",
+    // Gleiche Adresse in der technischen Schreibweise, damit der Link in jedem Mailprogramm geht
+    emailLink: "matthias@xn--kehrenknig-kcb.ch",
   },
 };
 

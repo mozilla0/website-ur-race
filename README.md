@@ -35,10 +35,10 @@ Das Formular braucht PHP. Zum Ausprobieren: `npm run build && php -S localhost:8
 
 Bei jedem Push auf `main` baut die GitHub Action `.github/workflows/build.yml` die Seite und legt das Ergebnis in den Branch `dist`. Der Webspace holt nur diesen Branch, Node.js braucht es dort nicht.
 
-1. **Impressum** in `src/config.ts` ausfüllen.
+1. **Domain:** voreingestellt ist `https://xn--kehrenknig-kcb.ch`, das ist kehrenkönig.ch in der technischen Schreibweise.
 2. **GitHub:** Settings → Secrets and variables → Actions → Variables:
-   - `SITE_URL`: die Adresse der Website, zum Beispiel `https://www.beispiel.ch`
-   - `SITE_PUBLIC`: `true`, sobald Suchmaschinen die Seite aufnehmen dürfen. Ohne diese Variable bleibt sie für Google gesperrt. Mit leerem Impressum bricht der Bau absichtlich ab.
+   - `SITE_URL`: nur nötig, wenn die Website unter einer anderen Adresse läuft
+   - `SITE_PUBLIC`: `true`, sobald Suchmaschinen die Seite aufnehmen dürfen. Ohne diese Variable bleibt sie für Google gesperrt.
 3. **Plesk:** bei der Domain **Git** öffnen, `https://github.com/mozilla0/website-ur-race.git` als entferntes Repository eintragen, Branch `dist` wählen, Zielordner ist der Webordner (meist `httpdocs`), automatisch bereitstellen.
 4. **Webhook:** die Webhook-Adresse aus Plesk auf GitHub unter Settings → Webhooks eintragen. Dann ist jede Änderung nach dem Bau von selbst online.
 5. **PHP** 8.1 oder neuer und **HTTPS** für die Domain einschalten.
@@ -50,11 +50,11 @@ Bei jedem Push auf `main` baut die GitHub Action `.github/workflows/build.yml` d
 ```php
 <?php return [
   'an'  => 'empfaenger@beispiel.ch',
-  'von' => 'website@deine-domain.ch', // Postfach oder Alias der eigenen Domain
+  'von' => 'website@xn--kehrenknig-kcb.ch', // Postfach oder Alias der eigenen Domain
 ];
 ```
 
-Solange die Datei fehlt, sagt das Formular, dass der Briefkasten noch nicht eingerichtet ist. Gegen Spam gibt es ein unsichtbares Feld und höchstens 40 Einsendungen pro Stunde (`PRO_STUNDE`).
+Umlaute in der Domain am besten so schreiben wie hier (`xn--…`). Solange die Datei fehlt, sagt das Formular, dass der Briefkasten noch nicht eingerichtet ist. Gegen Spam gibt es ein unsichtbares Feld und höchstens 40 Einsendungen pro Stunde (`PRO_STUNDE`).
 
 ## Rechte
 

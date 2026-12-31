@@ -7,8 +7,8 @@ const b = site.betreiber;
 <Base titel="Impressum – Kehrenkönig" beschreibung="Wer hinter Kehrenkönig steht.">
   <Kopf titel="Impressum">Wer hinter Spiel und Website steht.</Kopf>
   <div class="wrap unterseite"><div class="blatt text">
-    <p>{b.name}<br />{b.strasse}<br />{b.ort}<br />Schweiz</p>
-    <p>E-Mail: {b.email.includes("@") ? <a href={`mailto:${b.email}`}>{b.email}</a> : b.email}</p>
+    <p>{b.name}<br />{b.ort}<br />Schweiz</p>
+    <p>E-Mail: <a href={`mailto:${b.emailLink}`}>{b.email}</a></p>
     <h2>Spiel</h2>
     <p>Das Spiel ist quelloffen und steht unter der MIT-Lizenz. Code, Quellen der Aufnahmen und Kartendaten sind auf <a href={site.code}>GitHub</a> aufgeführt. Fahrzeuge, Kontrollschilder und Polizei in Italien sind erfunden.</p>
     <h2>Haftung</h2>

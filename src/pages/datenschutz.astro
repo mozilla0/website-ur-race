@@ -7,7 +7,7 @@ const b = site.betreiber;
 <Base titel="Datenschutz – Kehrenkönig" beschreibung="Welche Daten auf der Website und im Spiel Kehrenkönig anfallen.">
   <Kopf titel="Datenschutz">Kurz: keine Cookies, keine Werbung, kein Besucherzähler. Hier steht, was trotzdem anfällt.</Kopf>
   <div class="wrap unterseite"><div class="blatt text">
-    <p>Verantwortlich im Sinne des Schweizer Datenschutzgesetzes (DSG): {b.name}, {b.strasse}, {b.ort}, {b.email}</p>
+    <p>Verantwortlich im Sinne des Schweizer Datenschutzgesetzes (DSG): {b.name}, {b.ort}, <a href={`mailto:${b.emailLink}`}>{b.email}</a></p>
     <h2>Diese Website</h2>
     <p>Die Website setzt keine Cookies und lädt nichts von Dritten. Schriften, Bilder und Film liegen auf unserem eigenen Webspace bei METANET in der Schweiz. Der Webspace hält beim Aufruf technische Angaben wie IP-Adresse, Zeitpunkt und aufgerufene Seite in Logdateien fest, damit der Betrieb sicher läuft.</p>
     <h2>Ideen und Fehlermeldungen</h2>
