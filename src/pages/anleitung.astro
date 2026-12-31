@@ -50,7 +50,19 @@ const padFrei = [
   ["Handy im Spiel", "Steuerkreuz ↓ halten"],
   ["Autoradio", "Steuerkreuz ↑ halten"],
 ];
-const inhalt = [["steuerung", "Steuerung"], ["freie-fahrt", "Freie Fahrt"], ["verwandeln", "Fliegen und tauchen"], ["items", "Items"], ["freunde", "Mit Freunden"], ["handy", "Handy als Lenkrad"], ["kinder", "Kindermodus"]];
+const fahrzeuge = [
+  ["Kart", "gratis", "schnell und wendig"],
+  ["Nocciolina", "gratis", "sehr wendig, etwas langsamer"],
+  ["Rutschauto", "150", "federleicht, die Beine schieben an"],
+  ["Badewanne", "400", "ruhig auf der Strasse"],
+  ["Traktor", "450", "gemütlich, stark auf der Wiese"],
+  ["Fondue-Mobil", "550", "zieht gut an"],
+  ["Passbus", "700", "gross und schwer"],
+  ["Einhorn-Auto", "750", "schnell, bei Tempo mit Regenbogen"],
+  ["Dino-Auto", "850", "stark auf der Wiese"],
+  ["Pistenfahrzeug", "900", "rutscht auf Schnee nicht"],
+];
+const inhalt = [["steuerung", "Steuerung"], ["fahrzeuge", "Fahrzeuge"], ["freie-fahrt", "Freie Fahrt"], ["verwandeln", "Fliegen und tauchen"], ["items", "Items"], ["freunde", "Mit Freunden"], ["handy", "Handy als Lenkrad"], ["kinder", "Kindermodus"]];
 ---
 <Base titel="Anleitung – Kehrenkönig" beschreibung="So wird Kehrenkönig gespielt: Tasten für Tastatur, Controller, Handy und Tablet, dazu freie Fahrt, Items, Online-Spiel und Kindermodus.">
   <Kopf titel="So wird gespielt">Wähle im Spiel zuerst, was du spielen willst, dann wo, und tippe auf «Losfahren». Mehr braucht es für die erste Fahrt nicht.</Kopf>
@@ -110,13 +122,22 @@ const inhalt = [["steuerung", "Steuerung"], ["freie-fahrt", "Freie Fahrt"], ["ve
         <p class="tipp"><b>Schneller werden:</b> In der Kehre driften und danach loslassen, das gibt einen Schub. Und wer hupt, bekommt Platz.</p>
       </section>
 
+      <section id="fahrzeuge">
+        <h2>Fahrzeuge</h2>
+        <p>Vor der Fahrt wählt jeder unter «Fahrzeug», womit er fährt. Das gilt in allen Spielarten, auch online. In Venedig stehen dort Speedboot, Gondel und Wassertöff.</p>
+        <p>Neue Fahrzeuge kaufst du in der Garage mit Münzen. Die bekommst du in der freien Fahrt für Missionen, Nebenjobs, Fotos und Stunts.</p>
+        <table>
+          <thead><tr><th scope="col">Fahrzeug</th><th scope="col">Münzen</th><th scope="col">So fährt es</th></tr></thead>
+          <tbody>{fahrzeuge.map(([n, m, w]) => <tr><th scope="row">{n}</th><td>{m}</td><td>{w}</td></tr>)}</tbody>
+        </table>
+      </section>
+
       <section id="freie-fahrt">
         <h2>Freie Fahrt</h2>
         <p>Beim ersten Mal zeigt dir eine Karte am oberen Rand Schritt für Schritt, was du tun kannst. Jeden Schritt kannst du überspringen. Danach gehört die Welt dir:</p>
         <ul>
           <li><b>Karte:</b> <kbd>M</kbd> öffnet die Übersicht. Tippe einen Ort an und lass dir die Route zeigen, oder spring direkt hin.</li>
           <li><b>Goldene Ringe</b> sind Missionen, <b>blaue Ringe</b> Nebenjobs. Beides bringt Münzen, und scheitern kannst du nicht.</li>
-          <li><b>Garage:</b> Mit Münzen kaufst du Fahrzeuge, Farben und Hupen.</li>
           <li><b>Aussteigen:</b> Mit <kbd>U</kbd> gehst du zu Fuss weiter. Stehst du neben einem anderen Fahrzeug, leihst du es mit <kbd>U</kbd> aus.</li>
           <li><b>Schülerlotse:</b> Hebt er die Kelle, musst du halten. Sonst sitzt du zehn Sekunden im Gefängnis.</li>
           <li><b>Polizei:</b> Wer zu viel kaputt macht, wird gesucht. Versteck dich, tauch ab oder lass dein Auto im Spritzwerk umlackieren.</li>
@@ -166,7 +187,7 @@ const inhalt = [["steuerung", "Steuerung"], ["freie-fahrt", "Freie Fahrt"], ["ve
         <ol>
           <li>Öffne das Spiel am Computer und tippe unter «Mit Freunden» auf «Handy als Controller».</li>
           <li>Scanne den QR-Code mit dem Handy.</li>
-          <li>Wähle dein Kart und fahr los. Gelenkt wird mit dem Daumen oder durch Neigen.</li>
+          <li>Wähle dein Fahrzeug und fahr los. Gelenkt wird mit dem Daumen oder durch Neigen.</li>
         </ol>
         <p>Bis zu vier Handys gehen gleichzeitig. Am besten sind alle im gleichen WLAN wie der Computer.</p>
       </section>

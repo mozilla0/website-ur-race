@@ -18,6 +18,12 @@ const paesse = [
   ["Grimsel", "sechs Kehren und zwei Staumauern"],
   ["Linthebene", "kein Pass, dafür Autobahn"],
 ];
+const spassautos = [
+  ["rutschauto", "Rutschauto"],
+  ["badewanne", "Badewanne"],
+  ["fondue", "Fondue-Mobil"],
+  ["dino", "Dino-Auto"],
+];
 const fahrer = [
   ["Uristier", "#ffd21f", "Der Schnellste, braucht aber Anlauf."],
   ["Steinbock", "#5b9be6", "Stark am Berg und neben der Strasse."],
@@ -36,7 +42,7 @@ const fahrer = [
       <div class="ansage">
         <img src={logo} alt="" width="1456" height="744" />
         <h1>Alle Pässe offen. Auch im Winter.</h1>
-        <p>Rase mit dem Kart über die Schweizer Alpen, vorbei an Postautos, Kühen und Steinschlag. Wen du rammst, der schimpft.</p>
+        <p>Rase mit dem Kart über die Schweizer Alpen, vorbei an Bussen, Kühen und Steinschlag. Wen du rammst, der schimpft.</p>
         <div class="knoepfe"><a class="knopf" href={site.spiel}>Jetzt spielen</a><a class="knopf zwei" href="/anleitung/">So geht’s</a></div>
         <p class="klein">Gratis im Browser. Ohne Konto, ohne Installation.</p>
       </div>
@@ -80,13 +86,20 @@ const fahrer = [
       </section>
 
       <section class="kehre rechts">
+        <Bild name="einhorn-fahrt" ort="Sustenpass" alt="Der Uristier reitet das Einhorn-Auto über den Susten und zieht einen Regenbogen hinter sich her" />
+        <h2>Badewanne oder Einhorn?</h2>
+        <p>Jeder wählt sein Fahrzeug selbst, für jedes Rennen und jede Fahrt. Mit den Münzen aus den Missionen holst du neue aus der Garage: Die Badewanne schäumt, im Fondue-Mobil blubbert der Käse, und das Dino-Auto brüllt statt zu hupen.</p>
+        <ul class="autos">{spassautos.map(([b, n]) => <li><Bild name={b} form="1/1" sizes="(min-width: 1000px) 190px, 50vw" alt={`${n} in der Garage`} /><span>{n}</span></li>)}</ul>
+      </section>
+
+      <section class="kehre">
         <Bild name="vier" ort="Oberalppass" alt="Vier Spieler fahren im geteilten Bildschirm über den Oberalppass" />
         <h2>Zu viert auf dem Sofa oder jeder daheim</h2>
         <p>Teilt euch einen Bildschirm oder schickt euren Freunden einen Link. Wer keinen Controller hat, nimmt das Handy als Lenkrad: QR-Code scannen, fertig.</p>
         <p>Spielt Rennen, jagt euch gegenseitig die Fahne ab oder flieht als Räuber vor drei Polizisten.</p>
       </section>
 
-      <section class="kehre">
+      <section class="kehre rechts">
         <Bild name="kind" ort="Rapperswil" form="4/3" alt="Kindermodus auf dem Tablet: wenige grosse Tasten und oben der nächste Schritt" />
         <h2>Die Kleinen fahren mit</h2>
         <p>Im Kindermodus gibt das Auto selbst Gas und bleibt auf der Strasse. Eine grosse Taste macht immer das, was gerade passt. Gross und Klein können so im gleichen Rennen fahren.</p>
@@ -154,6 +167,9 @@ const fahrer = [
     .kehre.rechts { margin-left: auto; }
     .paar { gap: 1.5rem; }
   }
+
+  .autos { list-style: none; padding: 0; margin-top: .6rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1rem; font-weight: 800; }
+  .autos span { display: block; margin-top: .4rem; }
 
   .passtafel { width: 100%; margin-top: .8rem; border-collapse: separate; border-spacing: 0; background: var(--tafel); color: #fff; border-radius: 14px; padding: .6rem; box-shadow: inset 0 0 0 3px var(--tafel), inset 0 0 0 6px #fff; }
   .passtafel caption { text-align: left; color: var(--ink); font: 400 1.4rem "Lilita One", sans-serif; padding-bottom: .6rem; }
