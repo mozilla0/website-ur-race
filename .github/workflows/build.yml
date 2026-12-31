@@ -1,0 +1,48 @@
+# Baut die Website bei jedem Push auf main und legt das Ergebnis in den Branch «dist».
+# Von dort holt METANET (Plesk, Git) die fertigen Dateien.
+# Einstellen unter Settings → Secrets and variables → Actions → Variables:
+#   SITE_URL    Adresse der Website, z. B. https://www.beispiel.ch
+#   SITE_PUBLIC true, sobald Suchmaschinen die Seite aufnehmen dürfen
+name: Website bauen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-dist
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Bauen
+        run: npm run build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_PUBLIC: ${{ vars.SITE_PUBLIC || 'false' }}
+
+      - name: In Branch «dist» veröffentlichen
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: dist
+          publish_dir: ./dist
+          force_orphan: true
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com
+          commit_message: Website gebaut aus

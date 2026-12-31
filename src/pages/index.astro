@@ -1,0 +1,200 @@
+---
+import { getImage } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Bild from "../components/Bild.astro";
+import Strasse from "../components/Strasse.astro";
+import { site } from "../config";
+import titelbild from "../assets/bilder/titel.jpg";
+import logo from "../assets/logo.svg?url";
+
+const poster = await getImage({ src: titelbild, width: 1280, format: "webp", quality: 72 });
+
+const paesse = [
+  ["Gotthard", "Teufelsbrücke und gepflasterte Tremola"],
+  ["Klausen", "schmale Strasse, rechts der Abgrund"],
+  ["Susten", "vier Tunnel und der Steingletscher"],
+  ["Furka", "Hotel in der Kehre"],
+  ["Oberalp", "ein Leuchtturm auf 2044 Metern"],
+  ["Grimsel", "sechs Kehren und zwei Staumauern"],
+  ["Linthebene", "kein Pass, dafür Autobahn"],
+];
+const fahrer = [
+  ["Uristier", "#ffd21f", "Der Schnellste, braucht aber Anlauf."],
+  ["Steinbock", "#5b9be6", "Stark am Berg und neben der Strasse."],
+  ["Murmeli", "#e8606c", "Als Erstes vom Start weg."],
+  ["Bergfuchs", "#5cc27a", "Lenkt und driftet am besten."],
+];
+---
+<Base titel="Kehrenkönig – Kartrennen über die Schweizer Alpenpässe" beschreibung="Gratis im Browser spielen: Kartrennen über sechs Alpenpässe, freie Fahrt durch die Schweiz, Süditalien und Venedig, allein oder zu viert.">
+  <section class="titel">
+    <div class="film">
+      <img src={poster.src} width="1280" height="720" alt="Uristier, Bergfuchs, Murmeli und Steinbock drängeln mit ihren Karts am Gotthard" fetchpriority="high" />
+      <video muted loop playsinline preload="none" width="1280" height="720" data-src="/titel.mp4" aria-hidden="true" tabindex="-1"></video>
+      <button type="button" class="halt" hidden>Film anhalten</button>
+    </div>
+    <div class="wrap">
+      <div class="ansage">
+        <img src={logo} alt="" width="1456" height="744" />
+        <h1>Alle Pässe offen. Auch im Winter.</h1>
+        <p>Rase mit dem Kart über die Schweizer Alpen, vorbei an Postautos, Kühen und Steinschlag. Wen du rammst, der schimpft.</p>
+        <div class="knoepfe"><a class="knopf" href={site.spiel}>Jetzt spielen</a><a class="knopf zwei" href="/anleitung/">So geht’s</a></div>
+        <p class="klein">Gratis im Browser. Ohne Konto, ohne Installation.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="passstrasse">
+    <Strasse />
+    <div class="wrap">
+      <section class="kehre">
+        <Bild name="teufelsbruecke" ort="Teufelsbrücke" alt="Uristier und Bergfuchs Rad an Rad vor dem Tunnel bei der Teufelsbrücke" />
+        <h2>Sechs Pässe und eine Ebene</h2>
+        <p>Fahr ein einzelnes Rennen, den ganzen Alpen-Cup oder gegen deine eigene Bestzeit. Unterwegs warten Regen, Nebel, Schnee und der Alpabzug.</p>
+        <table class="passtafel">
+          <caption>Strassenzustand</caption>
+          <tbody>
+            {paesse.map(([name, was]) => <tr><th scope="row">{name}</th><td>{was}</td><td><span>offen</span></td></tr>)}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="kehre rechts">
+        <Bild name="schweiz-axenstrasse" ort="Axenstrasse" alt="Kart auf der Axenstrasse mit Blick auf den Urnersee" />
+        <h2>Oder einfach drauflosfahren</h2>
+        <p>In der freien Fahrt gibt es keine Uhr und kein Ziel. Die Schweiz reicht von Rapperswil bis Airolo, mit 66 Orten zum Entdecken. In Süditalien kurvst du in der kleinen Nocciolina der Küste entlang, in Venedig nimmst du das Boot.</p>
+        <div class="paar">
+          <Bild name="italien-amalfi" ort="Amalfiküste" form="4/3" sizes="(min-width: 1000px) 380px, 50vw" alt="Gelbe Nocciolina auf der Küstenstrasse bei Positano" />
+          <Bild name="venedig-rialto" ort="Rialto" form="4/3" sizes="(min-width: 1000px) 380px, 50vw" alt="Gondel auf dem Canal Grande vor der Rialtobrücke" />
+        </div>
+      </section>
+
+      <section class="kehre">
+        <Bild name="wasser-urnersee" ort="Urnersee" alt="Das Kart surft über den Urnersee, die Felswände spiegeln sich im Wasser" />
+        <h2>Dein Kart kann mehr als fahren</h2>
+        <p>Es klappt einen Rotor aus und fliegt. Es surft über den See und taucht darin ab. Über Rampen schlägt es Salti, und mit etwas Anlauf landet es auf dem Dach eines Zuges.</p>
+        <div class="paar">
+          <Bild name="stunt-6" form="4/3" sizes="(min-width: 1000px) 380px, 50vw" alt="Rückwärtssalto über einem Bergdorf" />
+          <Bild name="zug-b" form="4/3" sizes="(min-width: 1000px) 380px, 50vw" alt="Kart fährt auf dem Dach eines roten Zuges mit" />
+        </div>
+        <p>Dazu kommen Nebenjobs als Taxi oder Pizzakurier, ein Sammelalbum mit 36 versteckten Motiven und die Geschichte um ein gestohlenes Käserezept.</p>
+      </section>
+
+      <section class="kehre rechts">
+        <Bild name="vier" ort="Oberalppass" alt="Vier Spieler fahren im geteilten Bildschirm über den Oberalppass" />
+        <h2>Zu viert auf dem Sofa oder jeder daheim</h2>
+        <p>Teilt euch einen Bildschirm oder schickt euren Freunden einen Link. Wer keinen Controller hat, nimmt das Handy als Lenkrad: QR-Code scannen, fertig.</p>
+        <p>Spielt Rennen, jagt euch gegenseitig die Fahne ab oder flieht als Räuber vor drei Polizisten.</p>
+      </section>
+
+      <section class="kehre">
+        <Bild name="kind" ort="Rapperswil" form="4/3" alt="Kindermodus auf dem Tablet: wenige grosse Tasten und oben der nächste Schritt" />
+        <h2>Die Kleinen fahren mit</h2>
+        <p>Im Kindermodus gibt das Auto selbst Gas und bleibt auf der Strasse. Eine grosse Taste macht immer das, was gerade passt. Gross und Klein können so im gleichen Rennen fahren.</p>
+        <p>Es geht wild zu, aber niemand wird verletzt: Wer aus dem Auto fliegt, schwebt am Fallschirm davon und schimpft.</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="ziel">
+    <div class="karo" aria-hidden="true"></div>
+    <div class="wrap">
+      <Bild name="cup" form="16/9" sizes="(min-width: 1000px) 700px, 100vw" alt="Siegerehrung mit Uristier, Steinbock und Murmeli auf dem Podest, daneben der Bergfuchs" />
+      <div>
+        <h2>Wer wird Kehrenkönig?</h2>
+        <dl>{fahrer.map(([name, farbe, was]) => <div style={`--f:${farbe}`}><dt>{name}</dt><dd>{was}</dd></div>)}</dl>
+        <a class="knopf" href={site.spiel}>Jetzt spielen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ideen">
+    <div class="wrap">
+      <h2>Kinder haben sich das ausgedacht</h2>
+      <div>
+        <p>Das fliegende Auto, das Gefängnis beim Schülerlotsen, die Fahrt durch Venedig: Hinter dem Spiel stecken Ideen von Kindern. Deine könnte als Nächstes kommen.</p>
+        <a class="knopf zwei" href="/ideen/">Idee schicken</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .titel { position: relative; background: var(--gelb); border-bottom: 3px solid var(--ink); }
+  .film { position: relative; }
+  .film > img, .film video { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .film video { position: absolute; inset: 0; height: 100%; opacity: 0; transition: opacity .5s; }
+  .film video.da { opacity: 1; }
+  .halt { position: absolute; right: 1rem; bottom: 1rem; z-index: 2; min-height: 2.75rem; padding: .3rem .9rem; border: 0; border-radius: 9px; background: #17150fcc; color: #fff; font: 800 .9rem Nunito, sans-serif; cursor: pointer; }
+  .halt:hover { background: var(--ink); }
+  .ansage { padding-block: 1rem 2.25rem; }
+  .ansage img { width: min(17rem, 70%); margin: -5.5rem 0 .6rem -.8rem; position: relative; }
+  .ansage p { margin-top: 1rem; font-size: 1.15rem; max-width: 30rem; }
+  .ansage .klein { font-size: 1rem; margin-top: 1.4rem; }
+  .knoepfe { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 1.9rem; padding-left: 6px; }
+  @media (min-width: 1000px) {
+    .titel { background: var(--ink); overflow: hidden; }
+    .film { height: min(48rem, calc(100svh - 7rem)); min-height: 34rem; }
+    /* Bild nach rechts gerückt, damit das Kart neben dem Text fährt */
+    .film > img, .film video { position: absolute; inset: 0 0 0 auto; width: 80%; height: 100%; aspect-ratio: auto; }
+    .film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink) 36%, #17150fb3 45%, #17150f00 62%); }
+    .titel > .wrap { position: absolute; inset: 0; display: flex; align-items: center; pointer-events: none; }
+    .ansage { color: #fff; max-width: 34rem; padding: 0; pointer-events: auto; }
+    .ansage img { width: 19rem; margin: 0 0 1.4rem -1.4rem; }
+  }
+
+  .passstrasse { position: relative; background: var(--wiese); }
+  .passstrasse > .wrap { position: relative; padding-block: 9rem 11rem; display: grid; gap: 9.5rem; }
+  .kehre { display: grid; gap: 1.1rem; }
+  .kehre h2 { margin-top: 1.1rem; }
+  .kehre p { font-size: 1.12rem; }
+  .paar { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-block: .6rem 1rem; }
+  @media (min-width: 1000px) {
+    .passstrasse > .wrap { gap: 17rem; padding-block: 16rem 17rem; }
+    .kehre { width: 69%; }
+    .kehre.rechts { margin-left: auto; }
+    .paar { gap: 1.5rem; }
+  }
+
+  .passtafel { width: 100%; margin-top: .8rem; border-collapse: separate; border-spacing: 0; background: var(--tafel); color: #fff; border-radius: 14px; padding: .6rem; box-shadow: inset 0 0 0 3px var(--tafel), inset 0 0 0 6px #fff; }
+  .passtafel caption { text-align: left; color: var(--ink); font: 400 1.4rem "Lilita One", sans-serif; padding-bottom: .6rem; }
+  .passtafel th, .passtafel td { padding: .5rem .8rem; text-align: left; border-bottom: 1px solid #ffffff40; }
+  .passtafel tr:last-child > * { border: 0; }
+  .passtafel th { font-weight: 800; font-size: 1.1rem; }
+  .passtafel td:last-child { text-align: right; }
+  .passtafel span { padding: .1rem .6rem .2rem; border-radius: 5px; background: #1c7a3e; font-weight: 800; box-shadow: 0 0 0 2px #fff; }
+  @media (max-width: 560px) { .passtafel td:nth-child(2) { display: none; } }
+
+  .ziel { background: var(--asphalt); color: #fff; padding-bottom: clamp(3.5rem, 7vw, 6rem); }
+  .karo { height: 72px; background: repeating-conic-gradient(var(--ink) 0 25%, #fff 0 50%) 50% 0 / 48px 48px; border-block: 3px solid var(--ink); }
+  .ziel .wrap { padding-top: clamp(2.5rem, 6vw, 5rem); display: grid; gap: 2rem 3rem; align-items: center; }
+  @media (min-width: 1000px) { .ziel .wrap { grid-template-columns: 1.35fr 1fr; } }
+  .ziel dl { margin: 1.4rem 0 2.2rem; display: grid; gap: .8rem; }
+  .ziel dl div { padding-left: 1.9rem; position: relative; }
+  .ziel dl div::before { content: ""; position: absolute; left: 0; top: .35rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--f); box-shadow: 0 0 0 2px var(--ink); }
+  .ziel dt { font-weight: 800; font-size: 1.15rem; line-height: 1.5; }
+  .ziel dd { margin: 0; color: #dfe1e6; }
+  .ziel .knopf { margin-left: 6px; }
+
+  .ideen { background: var(--gelb); border-top: 3px solid var(--ink); padding-block: clamp(3rem, 6vw, 5rem); }
+  .ideen .wrap { display: grid; gap: 1.2rem 4rem; }
+  .ideen p { font-size: 1.2rem; }
+  .ideen .knopf { margin-top: 1.6rem; }
+  @media (min-width: 1000px) { .ideen .wrap { grid-template-columns: 1fr 1.1fr; align-items: center; } }
+</style>
+
+<script>
+  // Der Film lädt erst nach der Seite, und nicht bei Datensparmodus oder reduzierter Bewegung.
+  const film = document.querySelector<HTMLVideoElement>(".film video")!;
+  const halt = document.querySelector<HTMLButtonElement>(".halt")!;
+  const sparen = (navigator as any).connection?.saveData;
+  if (!sparen && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    addEventListener("load", () => {
+      film.src = film.dataset.src!;
+      film.play().then(() => { film.classList.add("da"); halt.hidden = false; }).catch(() => {});
+    });
+  }
+  halt.addEventListener("click", () => {
+    if (film.paused) film.play(); else film.pause();
+    halt.textContent = film.paused ? "Film abspielen" : "Film anhalten";
+  });
+</script>

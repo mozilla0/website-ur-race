@@ -1,0 +1,243 @@
+---
+import Base from "../layouts/Base.astro";
+import Kopf from "../components/Kopf.astro";
+import Bild from "../components/Bild.astro";
+import { site } from "../config";
+
+// [Aktion, Tasten, Tasten Spieler 2 oder Bemerkung]. «|» trennt mehrere Tasten.
+const fahren = [
+  ["Gas", "W", "↑"],
+  ["Bremsen, rückwärts", "S", "↓"],
+  ["Lenken", "A|D", "←|→"],
+  ["Driften", "Leertaste", "Shift rechts"],
+  ["Item einsetzen", "E", "Enter"],
+  ["Nächstes Item wählen", "F", ","],
+  ["Hupen", "Q", "."],
+  ["Pause", "Esc", "Esc"],
+];
+const frei = [
+  ["Karte öffnen", "M", ""],
+  ["Zurück auf die Strasse", "R", ""],
+  ["Aussteigen, einsteigen", "U", "J"],
+  ["Helikopter ein und aus", "C", "N"],
+  ["Steigen oder auftauchen", "Leertaste", "Shift rechts"],
+  ["Sinken oder abtauchen", "Q", "."],
+  ["Kanone", "X", "L"],
+  ["Bombe", "V", "K"],
+  ["Foto machen", "T", "O"],
+  ["Sammelalbum", "B", ""],
+  ["Handy im Spiel", "P", "I"],
+  ["Autoradio, nächster Sender", "H", ""],
+  ["Geheimcodes", "G", ""],
+];
+const pad = [
+  ["Gas", "RT / R2|A / ✕"],
+  ["Bremsen", "LT / L2|B / ○"],
+  ["Lenken", "Linker Stick"],
+  ["Driften", "RB / R1"],
+  ["Item einsetzen", "X / □"],
+  ["Item wählen", "Steuerkreuz ↑ ↓"],
+  ["Hupen", "Y / △"],
+  ["Pause", "Menu / Options"],
+];
+const padFrei = [
+  ["Aussteigen, einsteigen", "Y / △ halten"],
+  ["Helikopter ein und aus", "View / Create"],
+  ["Steigen, sinken", "RB / R1|Y / △"],
+  ["Kanone", "LB / L1"],
+  ["Bombe", "Linken Stick drücken"],
+  ["Foto machen", "Rechten Stick drücken"],
+  ["Handy im Spiel", "Steuerkreuz ↓ halten"],
+  ["Autoradio", "Steuerkreuz ↑ halten"],
+];
+const inhalt = [["steuerung", "Steuerung"], ["freie-fahrt", "Freie Fahrt"], ["verwandeln", "Fliegen und tauchen"], ["items", "Items"], ["freunde", "Mit Freunden"], ["handy", "Handy als Lenkrad"], ["kinder", "Kindermodus"]];
+---
+<Base titel="Anleitung – Kehrenkönig" beschreibung="So wird Kehrenkönig gespielt: Tasten für Tastatur, Controller, Handy und Tablet, dazu freie Fahrt, Items, Online-Spiel und Kindermodus.">
+  <Kopf titel="So wird gespielt">Wähle im Spiel zuerst, was du spielen willst, dann wo, und tippe auf «Losfahren». Mehr braucht es für die erste Fahrt nicht.</Kopf>
+
+  <div class="wrap unterseite plan">
+    <nav class="inhalt" aria-label="Auf dieser Seite"><ul>{inhalt.map(([id, n]) => <li><a href={`#${id}`}>{n}</a></li>)}</ul></nav>
+    <div class="blatt">
+
+      <section id="steuerung">
+        <h2>Steuerung</h2>
+        <p>Womit spielst du?</p>
+        <div class="reiter" role="tablist" aria-label="Eingabegerät" hidden>
+          <button role="tab" id="t-tasten" aria-controls="g-tasten">Tastatur</button>
+          <button role="tab" id="t-finger" aria-controls="g-finger">Handy oder Tablet</button>
+          <button role="tab" id="t-pad" aria-controls="g-pad">Controller</button>
+        </div>
+
+        <div class="geraet" id="g-tasten" role="tabpanel" aria-labelledby="t-tasten">
+          <table>
+            <caption>Fahren</caption>
+            <thead><tr><th scope="col">Was</th><th scope="col">Spieler 1</th><th scope="col">Spieler 2</th></tr></thead>
+            <tbody>{fahren.map(([a, x, y]) => <tr><th scope="row">{a}</th><td>{x.split("|").map((k) => <kbd>{k}</kbd>)}</td><td>{y.split("|").map((k) => <kbd>{k}</kbd>)}</td></tr>)}</tbody>
+          </table>
+          <table>
+            <caption>Zusätzlich in der freien Fahrt</caption>
+            <thead><tr><th scope="col">Was</th><th scope="col">Spieler 1</th><th scope="col">Spieler 2</th></tr></thead>
+            <tbody>{frei.map(([a, x, y]) => <tr><th scope="row">{a}</th><td>{x.split("|").map((k) => <kbd>{k}</kbd>)}</td><td>{y && y.split("|").map((k) => <kbd>{k}</kbd>)}</td></tr>)}</tbody>
+          </table>
+          <p>Spieler 3 und 4 fahren mit Controller oder Handy.</p>
+        </div>
+
+        <div class="geraet" id="g-finger" role="tabpanel" aria-labelledby="t-finger">
+          <Bild name="kind" form="4/3" sizes="(min-width: 1000px) 720px, 100vw" alt="Tasten auf dem Bildschirm: links lenken, rechts Bremse, Fliegen und Kanone" />
+          <p>Gas gibt das Kart von selbst. Halte das Gerät quer, dann hast du alle Tasten bequem unter den Daumen.</p>
+          <ul>
+            <li><b>Links:</b> lenken.</li>
+            <li><b>Rechts:</b> Bremse, Drift, Item und Hupe.</li>
+            <li><b>Oben links:</b> Pause.</li>
+            <li><b>Oben rechts:</b> deine drei Items, direkt antippen.</li>
+            <li><b>Freie Fahrt:</b> dazu kommen Knöpfe für Karte, Helikopter, Aussteigen und Handy. In der Luft und auf dem Wasser heissen Drift und Hupe «Hoch» und «Runter».</li>
+          </ul>
+          <p>Das Bild zeigt den Kindermodus, dort sind es weniger Tasten.</p>
+        </div>
+
+        <div class="geraet" id="g-pad" role="tabpanel" aria-labelledby="t-pad">
+          <table>
+            <caption>Fahren</caption>
+            <thead><tr><th scope="col">Was</th><th scope="col">Xbox / PlayStation</th></tr></thead>
+            <tbody>{pad.map(([a, x]) => <tr><th scope="row">{a}</th><td>{x.split("|").map((k) => <kbd>{k}</kbd>)}</td></tr>)}</tbody>
+          </table>
+          <table>
+            <caption>Zusätzlich in der freien Fahrt</caption>
+            <thead><tr><th scope="col">Was</th><th scope="col">Xbox / PlayStation</th></tr></thead>
+            <tbody>{padFrei.map(([a, x]) => <tr><th scope="row">{a}</th><td>{x.split("|").map((k) => <kbd>{k}</kbd>)}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p class="tipp"><b>Schneller werden:</b> In der Kehre driften und danach loslassen, das gibt einen Schub. Und wer hupt, bekommt Platz.</p>
+      </section>
+
+      <section id="freie-fahrt">
+        <h2>Freie Fahrt</h2>
+        <p>Beim ersten Mal zeigt dir eine Karte am oberen Rand Schritt für Schritt, was du tun kannst. Jeden Schritt kannst du überspringen. Danach gehört die Welt dir:</p>
+        <ul>
+          <li><b>Karte:</b> <kbd>M</kbd> öffnet die Übersicht. Tippe einen Ort an und lass dir die Route zeigen, oder spring direkt hin.</li>
+          <li><b>Goldene Ringe</b> sind Missionen, <b>blaue Ringe</b> Nebenjobs. Beides bringt Münzen, und scheitern kannst du nicht.</li>
+          <li><b>Garage:</b> Mit Münzen kaufst du Fahrzeuge, Farben und Hupen.</li>
+          <li><b>Aussteigen:</b> Mit <kbd>U</kbd> gehst du zu Fuss weiter. Stehst du neben einem anderen Fahrzeug, leihst du es mit <kbd>U</kbd> aus.</li>
+          <li><b>Schülerlotse:</b> Hebt er die Kelle, musst du halten. Sonst sitzt du zehn Sekunden im Gefängnis.</li>
+          <li><b>Polizei:</b> Wer zu viel kaputt macht, wird gesucht. Versteck dich, tauch ab oder lass dein Auto im Spritzwerk umlackieren.</li>
+        </ul>
+      </section>
+
+      <section id="verwandeln">
+        <h2>Fliegen, surfen, tauchen</h2>
+        <Bild name="surfen" ort="Tropea" sizes="(min-width: 1000px) 720px, 100vw" alt="Die gelbe Nocciolina surft vor Tropea" />
+        <ul>
+          <li><b>Fliegen:</b> <kbd>C</kbd> klappt den Rotor aus, nochmals <kbd>C</kbd> landet. In Tunneln geht es nicht.</li>
+          <li><b>Surfen:</b> Fahr einfach in einen See oder ins Meer.</li>
+          <li><b>Tauchen:</b> <kbd>Q</kbd> taucht ab, die <kbd>Leertaste</kbd> bringt dich wieder hoch.</li>
+          <li><b>Venedig:</b> Hier fährst du Boot, und <kbd>C</kbd> wechselt zwischen Speedboot, Gondel und Wassertöff.</li>
+        </ul>
+      </section>
+
+      <section id="items">
+        <h2>Items</h2>
+        <p>Fahr durch die gelben Pakete auf der Strasse. Du kannst drei Items dabeihaben und wählst selbst, wann du welches brauchst. Mit <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> setzt du ein Fach direkt ein.</p>
+        <p>Es gibt Turbo, Ölfleck, Schild, Käselaib, Alphorn, Nebel, Kanonenkugel und Bombe. Wer hinten liegt, bekommt eher etwas zum Aufholen.</p>
+      </section>
+
+      <section id="freunde">
+        <h2>Mit Freunden</h2>
+        <h3>Am gleichen Bildschirm</h3>
+        <p>Tippe auf «Mit Freunden» und wähle zwei bis vier Spieler. Der Bildschirm teilt sich von selbst auf.</p>
+        <h3>Jeder bei sich zuhause</h3>
+        <ol>
+          <li>Eine Person tippt auf «Mit Freunden» und «Raum eröffnen».</li>
+          <li>Sie schickt den Link oder den Code an bis zu drei andere.</li>
+          <li>Sobald alle im Raum sind, wählt sie Spiel und Ort und startet.</li>
+        </ol>
+        <p>Lasst das Spielfenster offen und sichtbar. Im Hintergrund bremst der Browser das Spiel.</p>
+        <h3>Das könnt ihr zusammen spielen</h3>
+        <ul>
+          <li><b>Rennen</b> oder den ganzen Alpen-Cup.</li>
+          <li><b>Freie Fahrt:</b> zusammen herumfahren und Missionen lösen.</li>
+          <li><b>Fahnenjagd:</b> Rot gegen Blau. Holt die Fahne der anderen und bringt sie heim, drei Fahnen gewinnen.</li>
+          <li><b>Räuber und Polizist,</b> nur online: Einer flieht mit der Beute, die anderen jagen ihn. Jeder ist einmal dran.</li>
+        </ul>
+      </section>
+
+      <section id="handy">
+        <h2>Handy als Lenkrad</h2>
+        <Bild name="handy" form="960/443" sizes="(min-width: 1000px) 720px, 100vw" alt="Das Handy als Controller mit Lenkrad, Hupe, Bremse, Drift und drei Items" />
+        <ol>
+          <li>Öffne das Spiel am Computer und tippe unter «Mit Freunden» auf «Handy als Controller».</li>
+          <li>Scanne den QR-Code mit dem Handy.</li>
+          <li>Wähle dein Kart und fahr los. Gelenkt wird mit dem Daumen oder durch Neigen.</li>
+        </ol>
+        <p>Bis zu vier Handys gehen gleichzeitig. Am besten sind alle im gleichen WLAN wie der Computer.</p>
+      </section>
+
+      <section id="kinder">
+        <h2>Kindermodus</h2>
+        <p>Du schaltest ihn unter «Einstellungen» für jeden Spieler einzeln ein.</p>
+        <ul>
+          <li>Das Auto gibt selbst Gas, bremst vor Kurven und bleibt auf der Strasse. Wer lenkt, bestimmt trotzdem selbst.</li>
+          <li>Eine Taste macht alles: am Computer die <kbd>Leertaste</kbd>, am Controller <kbd>A / ✕</kbd>. Ein Bild zeigt, was sie gerade tut.</li>
+          <li>Kinder werden von der Polizei nicht gesucht.</li>
+        </ul>
+      </section>
+
+      <div class="los"><a class="knopf" href={site.spiel}>Jetzt spielen</a><a href="/hilfe/">Etwas klappt nicht?</a></div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .plan { display: grid; gap: 1.5rem; }
+  .inhalt ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; }
+  .inhalt a { display: block; padding: .45rem 0; font-weight: 800; }
+  @media (min-width: 1000px) {
+    .plan { grid-template-columns: 13rem minmax(0, 50rem); gap: 3rem; }
+    .inhalt ul { position: sticky; top: 6rem; display: grid; gap: .1rem; }
+  }
+  section + section { margin-top: clamp(3rem, 6vw, 4.5rem); }
+  section > * + *, .geraet > * + * { margin-top: 1.1rem; }
+  section h3 { margin-top: 1.8rem; }
+  section :global(.bild) { margin-block: 1.3rem 2.1rem; }
+  section li + li { margin-top: .55rem; }
+  section ul, section ol { padding-left: 1.3rem; max-width: 40rem; }
+  li::marker { color: var(--rot); font-weight: 800; }
+  .reiter { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .reiter[hidden], .geraet[hidden] { display: none; }
+  .reiter button { min-height: 3rem; padding: .4rem 1.1rem; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); font: 800 1rem Nunito, sans-serif; cursor: pointer; }
+  .reiter button:hover { background: var(--himmel); }
+  .reiter button[aria-selected="true"] { background: var(--gelb); box-shadow: inset 0 -4px 0 var(--ink); }
+  table { width: 100%; border-collapse: collapse; }
+  table + table { margin-top: 2.2rem; }
+  caption { text-align: left; font: 400 1.4rem "Lilita One", sans-serif; padding-bottom: .4rem; }
+  th, td { text-align: left; padding: .5rem .8rem .5rem 0; border-bottom: 1px solid #17150f26; }
+  thead th { font-size: .95rem; color: #55524a; }
+  tbody th { font-weight: 600; }
+  td kbd + kbd { margin-left: .35rem; }
+  .tipp { background: var(--himmel); border-radius: 12px; padding: 1rem 1.2rem; max-width: none; margin-top: 1.8rem !important; }
+  .los { margin: 3.5rem 0 .5rem 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2rem; font-weight: 800; }
+  @media (max-width: 560px) { th, td { padding-right: .4rem; } kbd { white-space: normal; } }
+</style>
+
+<script>
+  // Reiter: ohne JavaScript stehen einfach alle drei Tabellen untereinander.
+  const leiste = document.querySelector<HTMLElement>(".reiter")!;
+  const knoepfe = [...leiste.querySelectorAll<HTMLButtonElement>("button")];
+  function zeige(k: HTMLButtonElement, fokus = false) {
+    for (const b of knoepfe) {
+      const an = b === k;
+      b.setAttribute("aria-selected", String(an));
+      b.tabIndex = an ? 0 : -1;
+      document.getElementById(b.getAttribute("aria-controls")!)!.hidden = !an;
+    }
+    if (fokus) k.focus();
+  }
+  leiste.hidden = false;
+  zeige(knoepfe[matchMedia("(pointer: coarse)").matches ? 1 : 0]);
+  knoepfe.forEach((b, i) => {
+    b.addEventListener("click", () => zeige(b));
+    b.addEventListener("keydown", (e) => {
+      const n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (n) { e.preventDefault(); zeige(knoepfe[(i + n + knoepfe.length) % knoepfe.length], true); }
+    });
+  });
+</script>

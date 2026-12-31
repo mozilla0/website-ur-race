@@ -1,0 +1,66 @@
+@font-face { font-family: "Lilita One"; font-display: swap; src: url("../assets/schrift/lilita-one-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: Nunito; font-weight: 600; font-display: swap; src: url("../assets/schrift/nunito-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: Nunito; font-weight: 800; font-display: swap; src: url("../assets/schrift/nunito-latin-800-normal.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light;
+  --gelb: #ffd21f;
+  --ink: #17150f;
+  --rot: #d8232a;
+  --rot-tief: #b0161d;
+  --tafel: #1d4f9c;      /* Ortstafel */
+  --wiese: #9cc264;
+  --wiese-tief: #7fa84a;
+  --himmel: #d7ecf8;
+  --asphalt: #3a3c42;
+  --rand: 1.25rem;
+  --breit: 76rem;
+  --rund: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--wiese); color: var(--ink); font: 600 1.0625rem/1.6 Nunito, system-ui, sans-serif; }
+img, video { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: "Lilita One", Impact, sans-serif; font-weight: 400; line-height: 1.06; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem); }
+h2 { font-size: clamp(1.9rem, 1.4rem + 1.9vw, 3rem); }
+h3 { font-size: 1.4rem; }
+p, ul, ol { margin: 0; }
+p { max-width: 38rem; text-wrap: pretty; }
+strong, b { font-weight: 800; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+a:hover { text-decoration-color: var(--rot); }
+:focus-visible { outline: 4px solid var(--rot); outline-offset: 3px; border-radius: 6px; }
+kbd { display: inline-block; min-width: 2rem; padding: .1rem .5rem .2rem; border-radius: 7px; background: #fff; border: 2px solid var(--ink); border-bottom-width: 4px; font: 800 .9rem/1.4 Nunito, sans-serif; text-align: center; white-space: nowrap; }
+
+.wrap { width: min(100% - 2 * var(--rand), var(--breit)); margin-inline: auto; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; padding: .6rem 1rem; }
+.versteckt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.knopf { display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: .7rem 1.7rem; border: 0; border-radius: var(--rund); background: var(--rot); color: #fff; font: 800 1.15rem/1.1 Nunito, sans-serif; text-decoration: none; cursor: pointer; box-shadow: 0 0 0 2px var(--ink), 0 0 0 6px var(--gelb); }
+.knopf:hover { background: var(--rot-tief); }
+.knopf:active { transform: translateY(2px); }
+.knopf:focus-visible { outline-offset: 8px; border-radius: var(--rund); }
+.knopf.zwei { background: #fff; color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+.knopf.zwei:hover { background: var(--gelb); }
+.knopf[disabled] { opacity: .6; cursor: progress; }
+
+/* Ortstafel wie im Spiel: blau, weisser Rand, weisse Schrift */
+.ortstafel { display: inline-block; padding: .3rem .85rem .35rem; border-radius: 6px; background: var(--tafel); color: #fff; font: 800 1rem/1.3 Nunito, sans-serif; box-shadow: inset 0 0 0 2px var(--tafel), inset 0 0 0 4px #fff; padding: .5rem 1rem; }
+
+/* Unterseiten */
+.seitenkopf { background: var(--himmel); padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(4rem, 8vw, 7rem); position: relative; overflow: hidden; }
+.seitenkopf .wrap { position: relative; z-index: 1; }
+.seitenkopf p { margin-top: 1rem; font-size: 1.2rem; }
+.seitenkopf .huegel { position: absolute; inset: auto 0 -1px; width: 100%; height: clamp(3rem, 7vw, 6rem); }
+.blatt { background: #fff; border-radius: 22px; padding: clamp(1.25rem, 3.5vw, 2.75rem); }
+.text h2 { font-size: 1.5rem; margin-top: 2.2rem; }
+.text p { margin-top: .8rem; }
+.unterseite { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(4rem, 8vw, 7rem); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

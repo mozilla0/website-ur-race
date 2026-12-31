@@ -1,0 +1,18 @@
+{
+  "name": "kehrenkoenig-website",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/relative-paths.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.5.5",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8"
+  }
+}

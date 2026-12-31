@@ -1,0 +1,86 @@
+---
+import "../styles/global.css";
+import { site, impressumFehlt } from "../config";
+import logo from "../assets/logo.svg?url";
+import schrift from "../assets/schrift/lilita-one-latin-400-normal.woff2?url";
+
+interface Props { titel: string; beschreibung: string; }
+const { titel, beschreibung } = Astro.props;
+const adresse = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
+const vorschau = Astro.site ? new URL("/vorschau.jpg", Astro.site).href : null;
+const pfad = Astro.url.pathname.replace(/index\.html$/, "").replace(/\/?$/, "/");
+const seiten = [
+  ["/anleitung/", "Anleitung"],
+  ["/hilfe/", "Hilfe"],
+  ["/ideen/", "Ideen"],
+];
+---
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titel}</title>
+  <meta name="description" content={beschreibung} />
+  {!site.public && <meta name="robots" content="noindex, nofollow" />}
+  {site.public && adresse && <link rel="canonical" href={adresse} />}
+  <link rel="icon" href="/icon-192.png" type="image/png" />
+  <link rel="preload" href={schrift} as="font" type="font/woff2" crossorigin />
+  <meta property="og:title" content={titel} />
+  <meta property="og:description" content={beschreibung} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_CH" />
+  {adresse && <meta property="og:url" content={adresse} />}
+  {vorschau && <meta property="og:image" content={vorschau} />}
+  {vorschau && <meta name="twitter:card" content="summary_large_image" />}
+  <meta name="theme-color" content="#ffd21f" />
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <header class="oben">
+    <div class="wrap">
+      <a class="marke" href="/"><img src={logo} width="1456" height="744" alt="Kehrenkönig, zur Startseite" /></a>
+      <nav aria-label="Hauptnavigation">
+        {seiten.map(([ziel, name]) => <a href={ziel} aria-current={pfad === ziel ? "page" : undefined}>{name}</a>)}
+      </nav>
+      <a class="spielen" href={site.spiel}>Spielen</a>
+    </div>
+  </header>
+  <main id="inhalt"><slot /></main>
+  <footer class="unten">
+    <div class="wrap">
+      <p>Kehrenkönig ist ein Freizeitprojekt aus der Schweiz. Gratis, ohne Werbung, und der <a href={site.code}>Code ist offen</a>.</p>
+      <nav aria-label="Weitere Seiten">
+        <a href="/anleitung/">Anleitung</a>
+        <a href="/hilfe/">Hilfe</a>
+        <a href="/ideen/">Idee schicken</a>
+        <a href="/impressum/">Impressum</a>
+        <a href="/datenschutz/">Datenschutz</a>
+      </nav>
+    </div>
+    {impressumFehlt && <p class="wrap entwurf">Vorschau: Im Impressum fehlen noch Angaben.</p>}
+  </footer>
+</body>
+</html>
+
+<style>
+  .oben { position: sticky; top: 0; z-index: 20; background: var(--gelb); border-bottom: 3px solid var(--ink); }
+  .oben .wrap { display: flex; align-items: center; gap: clamp(.8rem, 3vw, 2rem); min-height: 4rem; }
+  .marke img { width: auto; height: 3.4rem; }
+  .oben nav { display: flex; gap: clamp(.8rem, 2.5vw, 1.8rem); margin-left: auto; }
+  .oben nav a { padding-block: .7rem; font-weight: 800; text-decoration: none; }
+  .oben nav a:hover, .oben nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--rot); }
+  .spielen { padding: .6rem 1.2rem; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 800; text-decoration: none; }
+  .spielen:hover { background: var(--rot); }
+  .unten { background: var(--ink); color: #e9e6dc; padding-block: 2.75rem; }
+  .unten .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 3rem; }
+  .unten p { max-width: 26rem; }
+  .unten nav { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; align-content: start; }
+  .unten .entwurf { margin-top: 1.5rem; max-width: none; color: var(--gelb); }
+  @media (max-width: 640px) {
+    .oben .wrap { flex-wrap: wrap; justify-content: space-between; row-gap: 0; padding-top: .4rem; }
+    .marke img { height: 2.9rem; }
+    .oben nav { order: 3; width: 100%; margin: 0; justify-content: space-between; }
+    .oben nav a { padding-block: .55rem; }
+  }
+</style>

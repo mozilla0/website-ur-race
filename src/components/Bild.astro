@@ -1,0 +1,21 @@
+---
+// Spielbild mit Ortstafel. Bilder liegen in src/assets/bilder, Astro macht daraus kleine WebP-Dateien.
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+interface Props { name: string; alt: string; ort?: string; sizes?: string; form?: string; }
+const { name, alt, ort, sizes = "(min-width: 1000px) 780px, 100vw", form = "16/9" } = Astro.props;
+const alle = import.meta.glob<{ default: ImageMetadata }>("../assets/bilder/*.jpg", { eager: true });
+const bild = alle[`../assets/bilder/${name}.jpg`]?.default;
+if (!bild) throw new Error(`Bild fehlt: ${name}`);
+const breiten = [420, 800, 1280].filter((b) => b <= bild.width);
+if (!breiten.length || breiten.at(-1)! < bild.width) breiten.push(bild.width);
+---
+<figure class="bild">
+  <Picture src={bild} alt={alt} widths={breiten} sizes={sizes} formats={["webp"]} quality={74} loading="lazy" style={`aspect-ratio:${form};object-fit:cover;width:100%`} />
+  {ort && <figcaption class="ortstafel">{ort}</figcaption>}
+</figure>
+<style>
+  .bild { margin: 0; position: relative; }
+  .bild :global(img) { border-radius: 18px; border: 3px solid var(--ink); }
+  figcaption { position: absolute; left: 1.1rem; bottom: -.9rem; }
+</style>

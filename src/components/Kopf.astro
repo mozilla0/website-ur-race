@@ -1,0 +1,12 @@
+---
+// Kopf einer Unterseite: Himmel, darunter die Wiese als Hügel
+interface Props { titel: string; }
+const { titel } = Astro.props;
+---
+<header class="seitenkopf">
+  <div class="wrap"><h1>{titel}</h1><p><slot /></p></div>
+  <svg class="huegel" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70C260 10 470 20 720 52S1190 96 1440 30V100H0Z" fill="#7fa84a" />
+    <path d="M0 92C200 60 420 58 700 80S1200 70 1440 78V100H0Z" fill="#9cc264" />
+  </svg>
+</header>

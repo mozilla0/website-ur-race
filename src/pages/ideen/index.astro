@@ -1,0 +1,133 @@
+---
+import Base from "../../layouts/Base.astro";
+import Kopf from "../../components/Kopf.astro";
+import Bild from "../../components/Bild.astro";
+
+const gebaut: [string, string, string][] = [
+  ["surfen", "Ein Auto, das fliegt, surft und taucht", "Die gelbe Nocciolina auf dem Surfbrett"],
+  ["schuelerlotse", "Ins Gefängnis, wer den Schülerlotsen übersieht", "Schülerlotse und Kinder am Fussgängerstreifen"],
+  ["venedig-rialto", "Mit der Gondel durch Venedig", "Gondel vor der Rialtobrücke"],
+  ["schneepflug", "Räumfahrzeuge mit Blinklicht", "Räumfahrzeug in der Schneenacht"],
+  ["felder", "Kühe, Schafe und Traktoren neben der Strasse", "Schafe auf der Wiese neben dem Kart"],
+  ["fahnenjagd", "Fahnenjagd, Rot gegen Blau", "Kart mit erbeuteter blauer Fahne"],
+];
+---
+<Base titel="Idee schicken – Kehrenkönig" beschreibung="Was fehlt noch in Kehrenkönig? Schick deine Idee, ganz ohne Konto.">
+  <Kopf titel="Was fehlt noch?">Ein neues Fahrzeug, ein Ort, ein Streich für die Polizei: Schreib deine Idee auf. Auch wenn sie verrückt ist. Gerade dann.</Kopf>
+
+  <div class="wrap unterseite plan">
+    <div class="links">
+    <form class="blatt" id="formular" action="/idee.php" method="post" accept-charset="utf-8">
+      <fieldset>
+        <legend>Worum geht es?</legend>
+        <div class="arten">
+          <label><input type="radio" name="art" value="idee" checked /><span>Neue Idee</span></label>
+          <label><input type="radio" name="art" value="fehler" /><span>Etwas ist kaputt</span></label>
+          <label><input type="radio" name="art" value="lob" /><span>Lob</span></label>
+        </div>
+      </fieldset>
+
+      <div class="feld">
+        <label for="text">Deine Nachricht</label>
+        <textarea id="text" name="text" rows="7" required minlength="5" maxlength="2000" placeholder="Ich möchte, dass man …"></textarea>
+      </div>
+
+      <div class="feld">
+        <label for="name">Dein Vorname oder Spitzname <span>(freiwillig)</span></label>
+        <input id="name" name="name" type="text" maxlength="40" autocomplete="off" aria-describedby="name-info" />
+        <p id="name-info" class="info">Bitte keinen Nachnamen, keine Adresse und keine Telefonnummer.</p>
+      </div>
+
+      <div class="falle" aria-hidden="true"><label>Dieses Feld leer lassen <input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
+
+      <button class="knopf" type="submit">Abschicken</button>
+      <p class="meldung" role="status" aria-live="polite"></p>
+      <p class="info">Deine Nachricht geht per E-Mail an den Macher des Spiels und wird nicht veröffentlicht. Eine Antwort können wir nicht schicken, weil wir deine Adresse nicht kennen. <a href="/datenschutz/">Mehr zum Datenschutz</a></p>
+    </form>
+
+    <section class="danke blatt" id="danke" tabindex="-1" hidden>
+      <h2>Angekommen, danke!</h2>
+      <p>Schau ab und zu im Spiel unten auf «Was ist neu?». Vielleicht steht deine Idee bald dort.</p>
+      <button type="button" class="knopf zwei">Noch eine schicken</button>
+    </section>
+    </div>
+
+    <section class="gebaut">
+      <h2>Das kam schon von Kindern</h2>
+      <ul>{gebaut.map(([b, t, alt]) => <li><Bild name={b} alt={alt} sizes="(min-width: 1000px) 380px, (min-width: 600px) 50vw, 100vw" /><p>{t}</p></li>)}</ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  form > * + * { margin-top: 1.7rem; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend, .feld > label { display: block; font-weight: 800; font-size: 1.15rem; margin-bottom: .5rem; padding: 0; }
+  .feld > label span { font-weight: 600; font-size: 1rem; }
+  .arten { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .arten label { cursor: pointer; }
+  .arten input { position: absolute; opacity: 0; }
+  .arten span { display: block; padding: .65rem 1.1rem; border: 2px solid var(--ink); border-radius: 10px; font-weight: 800; }
+  .arten label:hover span { background: var(--himmel); }
+  .arten input:checked + span { background: var(--gelb); box-shadow: inset 0 -4px 0 var(--ink); }
+  .arten input:focus-visible + span { outline: 4px solid var(--rot); outline-offset: 3px; }
+  textarea, input[type="text"] { width: 100%; padding: .8rem 1rem; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); font: 600 1.1rem/1.5 Nunito, sans-serif; }
+  textarea { resize: vertical; }
+  ::placeholder { color: #6b675d; opacity: 1; }
+  .info { font-size: 1rem; color: #4d4a42; margin-top: .5rem; }
+  .falle { position: absolute; left: -9999px; }
+  form .knopf { margin-left: 6px; }
+  .meldung:empty { display: none; }
+  .meldung { padding: .9rem 1.1rem; border-radius: 10px; background: #fde4e3; border: 2px solid var(--rot); font-weight: 800; }
+  .danke p { margin: .8rem 0 1.5rem; }
+  .danke:focus { outline: none; }
+  .danke .knopf { margin-left: 2px; }
+  .plan { display: grid; gap: 3.5rem 3rem; align-items: start; }
+  @media (min-width: 1000px) { .plan { grid-template-columns: 1.15fr 1fr; } }
+  .gebaut h2 { font-size: 2rem; }
+  .gebaut ul { list-style: none; padding: 0; margin-top: 1.5rem; display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
+  .gebaut p { margin-top: .7rem; font-weight: 800; font-size: 1.1rem; line-height: 1.35; }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#formular")!;
+  const danke = document.querySelector<HTMLElement>("#danke")!;
+  const meldung = form.querySelector<HTMLElement>(".meldung")!;
+  const knopf = form.querySelector<HTMLButtonElement>("button")!;
+  const art = new URLSearchParams(location.search).get("art");
+  if (art === "fehler" || art === "lob") form.querySelector<HTMLInputElement>(`[name=art][value=${art}]`)!.checked = true;
+
+  const text = form.querySelector("textarea")!;
+  const platz: Record<string, string> = { idee: "Ich möchte, dass man …", fehler: "Was ist passiert? Womit spielst du?", lob: "Mir gefällt …" };
+  const beispiel = () => (text.placeholder = platz[new FormData(form).get("art") as string]);
+  form.addEventListener("change", beispiel);
+  beispiel();
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    knopf.disabled = true;
+    knopf.textContent = "Wird geschickt …";
+    meldung.textContent = "";
+    try {
+      const r = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      const a = await r.json();
+      if (!a.ok) throw new Error(a.text);
+      form.reset();
+      beispiel();
+      form.hidden = true;
+      danke.hidden = false;
+      danke.focus();
+    } catch (f) {
+      const eigene = f instanceof Error && !(f instanceof TypeError) && !(f instanceof SyntaxError);
+      meldung.textContent = eigene ? (f as Error).message : "Das Senden hat nicht geklappt. Prüfe die Internetverbindung und versuch es nochmals. Dein Text ist noch da.";
+    } finally {
+      knopf.disabled = false;
+      knopf.textContent = "Abschicken";
+    }
+  });
+  danke.querySelector("button")!.addEventListener("click", () => {
+    danke.hidden = true;
+    form.hidden = false;
+    text.focus();
+  });
+</script>

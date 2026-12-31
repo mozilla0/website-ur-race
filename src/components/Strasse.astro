@@ -1,0 +1,122 @@
+---
+// Die Passstrasse: zeichnet hinter den Abschnitten (.kehre) eine Strasse, die zwischen ihnen
+// in Kehren die Seite wechselt. Das Kart fährt beim Scrollen mit. Reine Verzierung.
+---
+<div class="strasse" aria-hidden="true">
+  <svg class="belag"><g class="wald"></g><path class="kies" /><path class="rand" /><path class="teer" /><path class="mitte" /></svg>
+  <svg class="kart" viewBox="-34 -46 68 92">
+    <ellipse cx="3" cy="6" rx="29" ry="38" fill="#0004" />
+    <g fill="#17150f"><rect x="-31" y="-32" width="13" height="21" rx="4" /><rect x="18" y="-32" width="13" height="21" rx="4" /><rect x="-33" y="12" width="16" height="25" rx="4" /><rect x="17" y="12" width="16" height="25" rx="4" /></g>
+    <path d="M-10-40Q0-46 10-40L15-6 18 6V32H-18V6L-15-6Z" fill="#ffd21f" stroke="#17150f" stroke-width="3" stroke-linejoin="round" />
+    <path d="M-4-41 -6-14H6L4-41Z" fill="#fff" />
+    <rect x="-14" y="24" width="28" height="11" rx="2" fill="#aab4c0" stroke="#17150f" stroke-width="2" />
+    <ellipse cy="8" rx="13" ry="10" fill="#d8232a" stroke="#17150f" stroke-width="2.5" />
+    <path d="M-8 5C-22 5-27-3-24-14-20-5-14-3-7-2ZM8 5C22 5 27-3 24-14 20-5 14-3 7-2Z" fill="#fff6dc" stroke="#17150f" stroke-width="2" stroke-linejoin="round" />
+    <circle cy="2" r="9.5" fill="#2b2622" stroke="#17150f" stroke-width="2" />
+  </svg>
+</div>
+
+<style>
+  .strasse { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .belag { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .belag path { fill: none; stroke-linejoin: round; }
+  .kies { stroke: #c9c3ae; }
+  .rand { stroke: #fff; }
+  .teer { stroke: var(--asphalt); }
+  .mitte { stroke: #fff; stroke-dasharray: 22 20; }
+  .kart { position: absolute; left: 0; top: 0; width: var(--kart, 62px); visibility: hidden; will-change: transform; }
+</style>
+
+<script>
+  const halter = document.querySelector<HTMLElement>(".strasse")!;
+  const bereich = halter.parentElement!;
+  const kart = halter.querySelector<SVGSVGElement>(".kart")!;
+  const wald = halter.querySelector<SVGGElement>(".wald")!;
+  const [kies, rand, teer, mitte] = [...halter.querySelectorAll<SVGPathElement>(".belag path")].slice(-4);
+  const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Stützpunkte: bei welcher Seitenhöhe ist das Kart wie weit auf dem Weg
+  let punkte: { y: number; s: number }[] = [];
+  let stand = -1;
+
+  function zeichne() {
+    const W = bereich.clientWidth, H = bereich.clientHeight, gross = W >= 1000;
+    const breite = gross ? 104 : 62, r = gross ? 118 : 64;
+    const oben = bereich.getBoundingClientRect().top;
+    const teile = [...bereich.querySelectorAll<HTMLElement>(".kehre")].map((el) => {
+      const q = el.getBoundingClientRect(), rechts = el.classList.contains("rechts");
+      // Am Computer liegt die Strasse neben dem Inhalt, am Handy ausserhalb des Bildes
+      const x = gross ? (rechts ? q.left / 2 + 12 : (q.right + W) / 2 - 12) : rechts ? -breite * 1.3 : W + breite * 1.3;
+      return { x, oben: q.top - oben, unten: q.bottom - oben };
+    });
+    const wege = teile.map((t, i) => (i < teile.length - 1 ? (t.unten + teile[i + 1].oben) / 2 : (t.unten + H) / 2));
+    let d = `M${W / 2} -20`;
+    const mess = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    const laenge = (weg: string) => (mess.setAttribute("d", weg), mess.getTotalLength());
+    punkte = [{ y: 0, s: 0 }];
+    const quer = (von: number, nach: number, y: number) => {
+      const v = Math.sign(nach - von), k = r * 0.55;
+      punkte.push({ y: y - r, s: laenge(d) });
+      d += `C${von} ${y - r + k} ${von + v * (r - k)} ${y} ${von + v * r} ${y}`;
+      d += `L${nach - v * r} ${y}`;
+      d += `C${nach - v * (r - k)} ${y} ${nach} ${y + r - k} ${nach} ${y + r}`;
+      punkte.push({ y: y + r, s: laenge(d) });
+    };
+    const start = Math.max(r + 6, teile[0].oben / 2);
+    d += `L${W / 2} ${start - r}`;
+    quer(W / 2, teile[0].x, start);
+    teile.forEach((t, i) => {
+      const nach = teile[i + 1]?.x ?? W / 2;
+      d += `L${t.x} ${wege[i] - r}`;
+      quer(t.x, nach, wege[i]);
+    });
+    d += `L${W / 2} ${H}`;
+    punkte.push({ y: H, s: laenge(d) });
+    kies.setAttribute("d", d); rand.setAttribute("d", d); teer.setAttribute("d", d); mitte.setAttribute("d", d);
+    kies.style.strokeWidth = `${breite + 16}`; rand.style.strokeWidth = `${breite - 4}`;
+    teer.style.strokeWidth = `${breite - 11}`; mitte.style.strokeWidth = gross ? "4" : "3";
+    kart.style.setProperty("--kart", gross ? "58px" : "36px");
+
+    // Tannen am Strassenrand, immer an denselben Stellen
+    let baeume = "", z = 7;
+    const zufall = () => ((z = (z * 16807) % 2147483647) / 2147483647);
+    if (gross) teile.forEach((t) => {
+      for (let y = t.oben + 40; y < t.unten - 60; y += 70 + zufall() * 90) {
+        const seite = zufall() < 0.5 ? -1 : 1, x = t.x + seite * (92 + zufall() * 46), h = 46 + zufall() * 34;
+        if (x < 24 || x > W - 24 || Math.abs(x - t.x) < 85) continue;
+        baeume += `<g transform="translate(${x | 0} ${y | 0}) scale(${(h / 60).toFixed(2)})"><ellipse cx="6" cy="1" rx="20" ry="6" fill="#0002"/><path d="M-3 0V-10H3V0Z" fill="#5c3d22"/><path d="M0-62 13-38H7L18-22H11L22-6H-22L-11-22H-18L-7-38H-13Z" fill="#2f5d34"/><path d="M0-62 13-38H7L18-22H11L22-6H0Z" fill="#24492a"/></g>`;
+      }
+    });
+    wald.innerHTML = baeume;
+    stand = -1;
+    fahre();
+  }
+
+  function ziel() {
+    const y = innerHeight * 0.55 - bereich.getBoundingClientRect().top;
+    for (let i = 1; i < punkte.length; i++) {
+      const a = punkte[i - 1], b = punkte[i];
+      if (y <= b.y) return a.s + (b.s - a.s) * Math.max(0, (y - a.y) / (b.y - a.y || 1));
+    }
+    return punkte.at(-1)!.s;
+  }
+
+  let laeuft = false;
+  function fahre() {
+    if (ruhig || laeuft) return;
+    laeuft = true;
+    const bild = () => {
+      const z = ziel();
+      stand = stand < 0 ? z : stand + (z - stand) * 0.16;
+      const p = teer.getPointAtLength(stand), q = teer.getPointAtLength(stand + 2);
+      const w = (Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI + 90;
+      kart.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%) rotate(${w}deg)`;
+      kart.style.visibility = "visible";
+      if (Math.abs(z - stand) > 0.5) requestAnimationFrame(bild);
+      else laeuft = false;
+    };
+    requestAnimationFrame(bild);
+  }
+
+  new ResizeObserver(zeichne).observe(bereich);
+  addEventListener("scroll", fahre, { passive: true });
+</script>

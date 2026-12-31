@@ -1,0 +1,74 @@
+---
+import Base from "../layouts/Base.astro";
+import Kopf from "../components/Kopf.astro";
+
+const themen: [string, [string, string][]][] = [
+  ["Loslegen", [
+    ["Was brauche ich zum Spielen?", "Einen Computer, ein Tablet oder ein Handy mit einem aktuellen Browser. Installieren musst du nichts, und ein Konto braucht es auch nicht."],
+    ["Kostet das Spiel etwas?", "Nein. Es gibt keine Werbung und nichts zu kaufen. Die Münzen im Spiel verdienst du nur durch Fahren."],
+    ["Wie stelle ich die Sprache um?", "Mit dem Knopf mit der Weltkugel oben rechts im Startdialog. Es gibt Deutsch, Französisch, Italienisch und Englisch."],
+    ["Kann ich ohne Internet spielen?", "Ja, auf Android. Öffne das Spiel in Chrome und tippe unter «Einstellungen» auf «Als App installieren». Lass es beim ersten Mal ein paar Minuten offen, denn die Musik lädt im Hintergrund. Handy-Lenkrad und Online-Spiel brauchen immer Internet."],
+  ]],
+  ["Bild und Ton", [
+    ["Das Spiel ruckelt.", "Das Spiel passt die Grafik selbst an, gib ihm dafür ein paar Sekunden. Reicht das nicht, wähle unter «Einstellungen» bei der Grafik «sparsam». Oft hilft es auch, andere Fenster und Tabs zu schliessen."],
+    ["Der Bildschirm bleibt leer oder das Spiel startet nicht.", "Lade die Seite neu und aktualisiere deinen Browser. Das Spiel zeichnet in 3D (WebGL 2). Auf sehr alten Geräten oder bei ausgeschalteter Hardwarebeschleunigung geht das nicht."],
+    ["Ich höre nichts.", "Prüfe die Lautstärke am Gerät und den Ton unter «Einstellungen». Am iPhone darf der Stummschalter nicht eingeschaltet sein. In der freien Fahrt kann auch das Autoradio aus sein, <kbd>H</kbd> schaltet weiter."],
+  ]],
+  ["Steuern und Fahren", [
+    ["Ich stecke fest.", "Drück in der freien Fahrt <kbd>R</kbd> oder den runden Pfeil am rechten Rand. Dann stehst du wieder auf der Strasse. In der Pause kommst du mit «Zum Startbildschirm» ganz zurück."],
+    ["Mein Controller wird nicht erkannt.", "Verbinde ihn mit dem Gerät und drück eine Taste, während das Spiel offen ist. Erst dann meldet der Browser ihn an."],
+    ["Warum sitze ich im Gefängnis?", "Du bist beim Schülerlotsen durchgefahren, oder die Polizei hat dich erwischt. Nach zehn Sekunden geht es weiter."],
+    ["Es ist für mein Kind zu schwierig.", "Schalte unter «Einstellungen» den <a href=\"/anleitung/#kinder\">Kindermodus</a> ein. Dann hilft das Auto beim Lenken, und eine Taste genügt für fast alles."],
+  ]],
+  ["Handy als Lenkrad und Online-Spiel", [
+    ["Das Handy verbindet sich nicht.", "Schalte an Handy und Computer das gleiche WLAN ein und scanne den QR-Code nochmals. Blockiert das Netz die direkte Verbindung, versucht es das Handy nach ein paar Sekunden über das Internet. In Schul- und Firmennetzen kann beides gesperrt sein."],
+    ["Mein iPhone vibriert nicht.", "Safari kann das nicht. Dafür zuckt bei Stössen der Bildschirm. Auf Android vibriert das Handy richtig."],
+    ["Meine Freunde kommen nicht in den Raum.", "Schick den Link nochmals und schaut, dass alle die Seite neu geladen haben. Im Raum haben vier Personen Platz. Wer den Raum eröffnet hat, muss das Spiel offen lassen."],
+    ["Warum gibt es online keine Pause?", "Weil sonst alle anderen warten müssten. Wer kurz wegmuss, fährt danach einfach weiter."],
+  ]],
+  ["Spielstand", [
+    ["Wo sind meine Münzen gespeichert?", "In deinem Browser, auf genau diesem Gerät. Auf einem anderen Gerät oder in einem anderen Browser fängst du neu an."],
+    ["Mein Spielstand ist weg.", "Das passiert, wenn du die Browserdaten löschst oder im privaten Fenster spielst. Zurückholen lässt er sich leider nicht."],
+  ]],
+  ["Für Eltern", [
+    ["Ist das Spiel für Kinder geeignet?", "Es ist mit Ideen von Kindern entstanden. Es gibt Kanonen und Bomben, die Häuser und Autos treffen, aber Menschen und Tieren passiert nichts. Eine offizielle Altersfreigabe hat das Spiel nicht."],
+    ["Kann mein Kind mit Fremden spielen?", "Einen öffentlichen Raum oder eine Spielersuche gibt es nicht. In einen Raum kommt nur, wer den Link oder den Code hat."],
+    ["Welche Daten fallen an?", "Ein Konto gibt es nicht, der Spielstand bleibt im Browser. Was beim Online-Spiel übertragen wird, steht in der <a href=\"/datenschutz/\">Datenschutzerklärung</a>."],
+  ]],
+];
+---
+<Base titel="Hilfe – Kehrenkönig" beschreibung="Antworten zu Kehrenkönig: Spiel ruckelt, Handy verbindet sich nicht, Spielstand, Kindermodus und Fragen von Eltern.">
+  <Kopf titel="Hilfe">Hier steht, was du tun kannst, wenn etwas klemmt. Die Tasten findest du in der <a href="/anleitung/#steuerung">Anleitung</a>.</Kopf>
+  <div class="wrap unterseite">
+    <div class="blatt">
+      {themen.map(([titel, fragen]) => (
+        <section>
+          <h2>{titel}</h2>
+          <div>{fragen.map(([f, a]) => <details><summary>{f}</summary><p set:html={a} /></details>)}</div>
+        </section>
+      ))}
+    </div>
+    <div class="mehr">
+      <h2>Nichts Passendes dabei?</h2>
+      <p>Schreib, was passiert ist und womit du spielst, zum Beispiel «iPad, Safari».</p>
+      <a class="knopf" href="/ideen/?art=fehler#formular">Fehler melden</a>
+    </div>
+  </div>
+</Base>
+<style>
+  section { display: grid; gap: .8rem 3rem; }
+  section + section { margin-top: 2.6rem; padding-top: 2.6rem; border-top: 3px solid var(--ink); }
+  section h2 { font-size: 1.75rem; }
+  @media (min-width: 900px) { section { grid-template-columns: 17rem 1fr; } }
+  details { border-bottom: 1px solid #17150f26; }
+  details:last-child { border: 0; }
+  summary { padding: .8rem 2.4rem .8rem 0; font-weight: 800; font-size: 1.12rem; cursor: pointer; list-style: none; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; position: absolute; right: .5rem; top: 1.25rem; width: .6rem; height: .6rem; border: solid var(--rot); border-width: 0 4px 4px 0; rotate: 45deg; transition: rotate .15s; }
+  details[open] summary::after { rotate: 225deg; }
+  summary:hover { text-decoration: underline; text-decoration-color: var(--rot); text-underline-offset: .2em; }
+  details p { padding-bottom: 1.2rem; }
+  .mehr { margin-top: 3.5rem; }
+  .mehr p { margin: .8rem 0 1.6rem; font-size: 1.15rem; }
+  .mehr .knopf { margin-left: 6px; }
+</style>

@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import Kopf from "../components/Kopf.astro";
+import { site } from "../config";
+const b = site.betreiber;
+---
+<Base titel="Impressum – Kehrenkönig" beschreibung="Wer hinter Kehrenkönig steht.">
+  <Kopf titel="Impressum">Wer hinter Spiel und Website steht.</Kopf>
+  <div class="wrap unterseite"><div class="blatt text">
+    <p>{b.name}<br />{b.strasse}<br />{b.ort}<br />Schweiz</p>
+    <p>E-Mail: {b.email.includes("@") ? <a href={`mailto:${b.email}`}>{b.email}</a> : b.email}</p>
+    <h2>Spiel</h2>
+    <p>Das Spiel ist quelloffen und steht unter der MIT-Lizenz. Code, Quellen der Aufnahmen und Kartendaten sind auf <a href={site.code}>GitHub</a> aufgeführt. Fahrzeuge, Kontrollschilder und Polizei in Italien sind erfunden.</p>
+    <h2>Haftung</h2>
+    <p>Die Inhalte dieser Website sind sorgfältig erstellt. Für Richtigkeit, Vollständigkeit und Aktualität gibt es keine Gewähr. Für verlinkte Websites sind deren Betreiber verantwortlich.</p>
+  </div></div>
+</Base>
